@@ -1,0 +1,27 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: plazoleta
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/plazoleta_db?createDatabaseIfNotExist=true&serverTimezone=UTC
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+app:
+  jwt:
+    # DEBE ser exactamente el mismo secreto que usan los demás microservicios.
+    secret: ${JWT_SECRET:cambia-este-secreto-por-uno-largo-y-seguro-123456}
+
+services:
+  usuarios:
+    url: ${USUARIOS_URL:http://localhost:8081}
+  mensajeria:
+    url: ${MENSAJERIA_URL:http://localhost:8083}
+  trazabilidad:
+    url: ${TRAZABILIDAD_URL:http://localhost:8084}
